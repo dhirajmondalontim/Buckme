@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6b32d8">
+<title>buckme — Digital Banking</title>
+<style>
+:root{--purple:#6c35d9;--purple2:#8b55ed;--ink:#f4f0fb;--muted:#aaa3b8;--line:#342b45;--bg:#100d17;--white:#1b1525;--shadow:0 14px 38px #00000035}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:430px;min-height:100vh;margin:auto;background:#171220;position:relative;overflow:hidden;box-shadow:0 0 50px #21123b12}
+.top{height:72px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;background:#1d1728}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:23px;letter-spacing:-1.2px;color:var(--purple)}
+.brand-logo{width:66px;height:58px;object-fit:contain;display:block}
+.avatars{display:flex;align-items:center}.avatar{width:29px;height:29px;border-radius:50%;border:2px solid white;background:#e8d8ff;display:grid;place-items:center;font-size:14px;margin-left:-7px}.avatar:first-child{margin:0;background:#f5d7d2}
+main{padding:18px 18px 96px}
+.hello{font-size:13px;color:var(--muted);margin:2px 3px 15px}.hello strong{color:var(--ink);font-size:19px;display:block;margin-top:3px}
+.account{background:linear-gradient(135deg,#9c66f1 0%,#702fd7 60%,#5521b8 100%);color:#fff;border-radius:23px;padding:20px 19px 16px;min-height:158px;position:relative;overflow:hidden;box-shadow:0 12px 24px #7039d633}
+.account:after{content:"b";position:absolute;right:18px;top:-42px;font-size:190px;font-weight:900;opacity:.10;line-height:1}
+.card-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9}.card-name{font-size:14px;font-weight:650;letter-spacing:.1px}
+.balance{font-size:37px;font-weight:800;letter-spacing:-1.8px;margin:20px 0 9px}.account-foot{border:1px solid #ffffff70;border-radius:30px;padding:8px 11px;font-size:12px;display:inline-flex;gap:8px;align-items:center;background:#1d1728fff12}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:23px 3px 11px}.section-title h2{font-size:16px;margin:0;font-weight:750}.small-link{color:var(--purple);font-size:12px;font-weight:700;border:0;background:none}
+.savings{background:#292333;border-radius:20px;padding:17px 16px 14px;text-align:center}
+.goal-art{height:92px;display:grid;place-items:center;font-size:57px;filter:saturate(.8)}
+.goal-amount{font-size:22px;color:#5630a6;font-weight:800;margin-top:0}
+.goal-sub{font-size:12px;color:var(--muted);margin:4px 0 11px}
+.progress{height:7px;border-radius:10px;background:#d9d8df;overflow:hidden;margin:0 10px 12px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#8d5be8,#6330c6);border-radius:10px;width:2%}
+.goal-label{border:1px solid #b9b7c2;border-radius:24px;padding:8px 12px;text-align:left;font-size:12px;color:#d4cde0;background:#1d1728fff8c}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:17px}
+.quick button{border:1px solid var(--line);background:#1d1728;border-radius:16px;padding:12px 3px 10px;color:var(--ink);box-shadow:0 4px 12px #241b3510}
+.quick .ico{width:34px;height:34px;margin:0 auto 7px;border-radius:12px;background:#382653;color:#c5a8ff;display:grid;place-items:center;font-size:18px}.quick small{font-size:10px;font-weight:650}
+.activity{background:#1d1728;border:1px solid var(--line);border-radius:18px;padding:4px 14px}
+.tx{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #342b45;gap:11px}.tx:last-child{border:0}.txico{width:37px;height:37px;border-radius:13px;background:#382653;color:#c5a8ff;display:grid;place-items:center;font-size:17px}.txdesc{flex:1}.txdesc b{font-size:12px;display:block}.txdesc small{font-size:10px;color:var(--muted)}.txamt{font-size:12px;font-weight:750}.negative{color:#c45d68}.positive{color:#31956b}
+.nav{position:absolute;bottom:0;left:0;right:0;height:76px;background:#1d1728;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:7px}
+.nav button{border:0;background:none;color:#9d94ad;font-size:10px;display:grid;justify-items:center;gap:5px;min-width:60px}.nav button span{font-size:19px}.nav button.active{color:var(--purple);font-weight:800}
+.screen{display:none}.screen.active{display:block}
+.page-title{font-size:22px;font-weight:800;margin:8px 3px 18px}.panel{background:#1d1728;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
+.field{margin:14px 0}.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #e4e0eb;background:#171220;padding:13px 12px;border-radius:12px;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--purple)}
+.primary{border:0;background:var(--purple);color:#fff;border-radius:13px;padding:14px 16px;font-weight:750;width:100%;box-shadow:0 7px 16px #7039d633}.secondary{border:1px solid var(--line);background:#1d1728;border-radius:13px;padding:13px;width:100%;font-weight:700;color:var(--ink);margin-top:8px}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.statrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #342b45;font-size:13px}.statrow:last-child{border:0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#29243a;color:#fff;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){body{padding:24px 0}.app{border-radius:28px;min-height:850px}.nav{border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><img class="brand-logo" src="data:image/png;base64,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" alt="buckme logo"></div><div class="avatars"><div class="avatar">🙂</div><div class="avatar">👩🏻</div></div></header>
+<main>
+<section class="screen active" id="home">
+<div class="hello">YOUR MONEY, YOUR WAY<strong>Good afternoon 👋</strong></div>
+<div class="account"><div class="card-head"><span class="card-name">buckme</span><span>•••• 2048</span></div><div class="balance" id="checkingBalance">$100.00</div><div class="account-foot">▣ &nbsp; Checking Account</div></div>
+<div class="section-title"><h2>Your savings</h2><button class="small-link" onclick="showScreen('savings')">View details</button></div>
+<div class="savings"><div class="goal-art">🐻</div><div class="goal-amount" id="savingBalance">$0.00</div><div class="goal-sub" id="goalText">$5,000 to next goal</div><div class="progress"><span id="progressBar"></span></div><div class="goal-label">♡ &nbsp; Family Savings</div></div>
+<div class="quick">
+<button onclick="showScreen('transfer')"><div class="ico">↗</div><small>Transfer</small></button>
+<button onclick="showScreen('savings')"><div class="ico">♡</div><small>Save</small></button>
+<button onclick="showScreen('activity')"><div class="ico">▤</div><small>Activity</small></button>
+<button onclick="toast('Card controls coming soon')"><div class="ico">▣</div><small>Cards</small></button>
+</div>
+<div class="section-title"><h2>Recent activity</h2><button class="small-link" onclick="showScreen('activity')">See all</button></div>
+<div class="activity" id="recentActivity"><div class="tx"><div class="txico">☕</div><div class="txdesc"><b>Coffee Shop</b><small>Today · 9:41 AM</small></div><div class="txamt negative">−$4.50</div></div><div class="tx"><div class="txico">＋</div><div class="txdesc"><b>Added to account</b><small>Yesterday · 2:15 PM</small></div><div class="txamt positive">+$25.00</div></div></div>
+</section>
+<section class="screen" id="transfer"><div class="page-title">Move your money</div><div class="panel"><div class="field"><label>AMOUNT (USD)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div class="field"><label>FROM</label><select id="from"><option value="checking">Checking Account</option><option value="savings">Family Savings</option></select></div><div class="field"><label>TO</label><select id="to"><option value="savings">Family Savings</option><option value="checking">Checking Account</option></select></div><button class="primary" onclick="transfer()">Buck Yourself</button><button class="secondary" onclick="showScreen('home')">Cancel</button></div><p class="note">Demo mode: transfers use virtual money stored in this browser. No real bank or payment network is connected.</p></section>
+<section class="screen" id="savings"><div class="page-title">Family Savings</div><div class="savings"><div class="goal-art">🐻</div><div class="goal-amount" id="savingBalance2">$0.00</div><div class="goal-sub" id="goalText2">$5,000 to next goal</div><div class="progress"><span id="progressBar2"></span></div><div class="goal-label">♡ &nbsp; Family Savings · Goal $5,000</div></div><div class="panel" style="margin-top:14px"><div class="statrow"><span>Account type</span><b>Savings</b></div><div class="statrow"><span>Savings goal</span><b>$5,000.00</b></div><div class="statrow"><span>Current progress</span><b id="percent">0%</b></div></div><button class="primary" onclick="showScreen('transfer')">Add to savings</button></section>
+<section class="screen" id="activity"><div class="page-title">Activity</div><div class="activity" id="allActivity"></div><p class="note" style="margin:13px 3px">Your latest demo transactions appear here.</p></section>
+<section class="screen" id="account"><div class="page-title">Account</div><div class="panel"><div style="font-size:12px;color:var(--muted)">ACCOUNT HOLDER</div><h2 style="margin:6px 0 18px">buckme Member</h2><div class="statrow"><span>Checking account</span><b>•••• 2048</b></div><div class="statrow"><span>Savings account</span><b>•••• 5000</b></div><div class="statrow"><span>Account status</span><b style="color:#31956b">Demo active</b></div></div><div class="panel"><b style="font-size:14px">Security</b><p class="note">This prototype does not collect passwords, PINs, card numbers or real banking credentials.</p><button class="secondary" onclick="resetDemo()">Reset demo balances</button></div></section>
+</main>
+<nav class="nav">
+<button class="active" data-screen="home" onclick="showScreen('home',this)"><span>⌂</span>Home</button>
+<button data-screen="transfer" onclick="showScreen('transfer',this)"><span>⇄</span>Move</button>
+<button data-screen="savings" onclick="showScreen('savings',this)"><span>♡</span>Savings</button>
+<button data-screen="activity" onclick="showScreen('activity',this)"><span>▤</span>Activity</button>
+<button data-screen="account" onclick="showScreen('account',this)"><span>◎</span>Account</button>
+</nav>
+</div><div class="toast" id="toast"></div>
+<script>
+let checking=100, savings=0, transactions=[
+ {name:"Coffee Shop",date:"Today · 9:41 AM",amount:-4.50,icon:"☕"},
+ {name:"Added to account",date:"Yesterday · 2:15 PM",amount:25,icon:"＋"}
+];
+function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function save(){localStorage.setItem("buckme-demo",JSON.stringify({checking,savings,transactions}))}
+function load(){try{let d=JSON.parse(localStorage.getItem("buckme-demo"));if(d){checking=d.checking;savings=d.savings;transactions=d.transactions}}catch(e){}}
+function update(){
+ document.getElementById("checkingBalance").textContent=money(checking);
+ ["savingBalance","savingBalance2"].forEach(id=>document.getElementById(id).textContent=money(savings));
+ let left=Math.max(0,5000-savings),pct=Math.min(100,savings/5000*100);
+ ["goalText","goalText2"].forEach(id=>document.getElementById(id).textContent=money(left)+" to next goal");
+ ["progressBar","progressBar2"].forEach(id=>document.getElementById(id).style.width=pct+"%");
+ document.getElementById("percent").textContent=pct.toFixed(1)+"%";
+ renderTransactions();save();
+}
+function renderTransactions(){
+ let rows=transactions.map(t=>`<div class="tx"><div class="txico">${t.icon||"↔"}</div><div class="txdesc"><b>${t.name}</b><small>${t.date}</small></div><div class="txamt ${t.amount<0?'negative':'positive'}">${t.amount<0?'−':'+'}${money(Math.abs(t.amount))}</div></div>`).join("");
+ document.getElementById("allActivity").innerHTML=rows;
+ document.getElementById("recentActivity").innerHTML=transactions.slice(0,3).map(t=>`<div class="tx"><div class="txico">${t.icon||"↔"}</div><div class="txdesc"><b>${t.name}</b><small>${t.date}</small></div><div class="txamt ${t.amount<0?'negative':'positive'}">${t.amount<0?'−':'+'}${money(Math.abs(t.amount))}</div></div>`).join("");
+}
+function transfer(){
+ let amount=Number(document.getElementById("amount").value),from=document.getElementById("from").value,to=document.getElementById("to").value;
+ if(!Number.isFinite(amount)||amount<=0){toast("Enter a valid amount");return}
+ if(from===to){toast("Choose two different accounts");return}
+ if(from==="checking"&&amount>checking||from==="savings"&&amount>savings){toast("Not enough funds in this account");return}
+ if(from==="checking"){checking-=amount;savings+=amount}else{savings-=amount;checking+=amount}
+ transactions.unshift({name:from==="checking"?"Moved to Family Savings":"Moved to Checking Account",date:"Just now · Demo transfer",amount:from==="checking"?-amount:amount,icon:"⇄"});
+ transactions.unshift({name:from==="checking"?"Family Savings received":"Checking Account received",date:"Just now · Demo transfer",amount:from==="checking"?amount:-amount,icon:"＋"});
+ document.getElementById("amount").value="";update();toast("Demo transfer complete");showScreen("home");
+}
+function showScreen(id,btn){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
+function resetDemo(){checking=100;savings=0;transactions=[];update();toast("Demo balances reset")}
+load();update();
+</script>
+</body></html>
